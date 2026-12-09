@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Couleurs de PlayBalance : un vert apaisé pour l'équilibre, un ambre pour les alertes */
+@theme {
+  --color-fond: #f6f7f4;
+  --color-carte: #ffffff;
+  --color-encre: #1f2a24;
+  --color-doux: #5e6b63;
+  --color-trait: #e2e6df;
+  --color-marque: #2f7a5b;
+  --color-marque-fonce: #23604a;
+  --color-marque-clair: #e4f1ea;
+  --color-alerte: #b45309;
+  --color-alerte-clair: #fdf3e2;
+  --color-danger: #b42318;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--color-fond);
+  color: var(--color-encre);
+  font-family: var(--font-sans);
+}
+
+/* Petits styles réutilisés partout */
+@layer components {
+  .carte {
+    @apply rounded-xl border border-trait bg-carte p-5;
+  }
+  .champ {
+    @apply w-full rounded-lg border border-trait bg-white px-3 py-2 text-encre outline-none focus:border-marque focus:ring-2 focus:ring-marque-clair;
+  }
+  .etiquette {
+    @apply mb-1 block text-sm font-medium text-encre;
+  }
+  .bouton {
+    @apply inline-flex items-center justify-center rounded-lg bg-marque px-4 py-2 font-medium text-white transition hover:bg-marque-fonce disabled:opacity-50;
+  }
+  .bouton-secondaire {
+    @apply inline-flex items-center justify-center rounded-lg border border-trait bg-white px-4 py-2 font-medium text-encre transition hover:bg-fond;
+  }
+  .bouton-danger {
+    @apply inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium text-danger transition hover:bg-red-50;
+  }
+}
